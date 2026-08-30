@@ -35,4 +35,14 @@ npm start
 
 ## Deploy
 
-This site deploys to GitHub Pages via `yossefAlatter.github.io`, or to Vercel with zero configuration.
+Live on Vercel: https://yossef-portfolio-gilt.vercel.app
+
+Deployed with the Vercel CLI:
+
+```bash
+npm i -g vercel
+vercel login
+vercel deploy --yes --prod
+```
+
+The repo also supports GitHub Pages when configured with Next.js static export (`output: "export"`).
