@@ -5,19 +5,17 @@ import { ArrowDown, Mail, Sparkles } from "lucide-react";
 import ParticleCanvas from "./ParticleCanvas";
 import Typewriter from "./Typewriter";
 import { GithubIcon, LinkedinIcon } from "./BrandIcons";
+import type { Dictionary } from "@/i18n/dictionaries";
+import type { Locale } from "@/i18n/config";
 
 const socials = [
   {
-    icon: (props: { size?: number }) => (
-      <GithubIcon size={18} {...props} />
-    ),
+    icon: (props: { size?: number }) => <GithubIcon size={18} {...props} />,
     href: "https://github.com/yossefAlatter",
     label: "GitHub",
   },
   {
-    icon: (props: { size?: number }) => (
-      <LinkedinIcon size={18} {...props} />
-    ),
+    icon: (props: { size?: number }) => <LinkedinIcon size={18} {...props} />,
     href: "https://www.linkedin.com/in/yossef-alatter-4b865a1b6",
     label: "LinkedIn",
   },
@@ -27,11 +25,19 @@ const socials = [
 const floatingBadges = [
   { label: "React", className: "top-6 -left-10", delay: "0s" },
   { label: "Next.js", className: "top-1/3 -right-8", delay: "1.5s" },
-  { label: "TypeScript", className: "bottom-1/4 -left-12", delay: "0.8s" },
-  { label: "Tailwind", className: "bottom-2 -right-10", delay: "2.2s" },
+  { label: ".NET", className: "bottom-1/4 -left-12", delay: "0.8s" },
+  { label: "TypeScript", className: "bottom-2 -right-10", delay: "2.2s" },
 ];
 
-export default function Hero() {
+export default function Hero({
+  locale,
+  dict,
+}: {
+  locale: Locale;
+  dict: Dictionary;
+}) {
+  const t = dict.hero;
+  const isAr = locale === "ar";
   return (
     <section id="about" className="relative flex min-h-screen items-center">
       <ParticleCanvas />
@@ -46,7 +52,7 @@ export default function Hero() {
             className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-xs font-medium text-muted"
           >
             <Sparkles size={14} className="text-accent-soft" />
-            Available for frontend opportunities
+            {t.badge}
             <span className="ml-1 inline-block h-2 w-2 rounded-full bg-emerald-400 animate-pulse-dot" />
           </motion.div>
 
@@ -56,7 +62,7 @@ export default function Hero() {
             transition={{ duration: 0.6, delay: 0.1 }}
             className="mb-3 text-sm font-medium tracking-widest text-accent-soft"
           >
-            HELLO, I AM
+            {t.hello}
           </motion.p>
 
           <motion.h1
@@ -65,7 +71,7 @@ export default function Hero() {
             transition={{ duration: 0.7, delay: 0.2 }}
             className="text-5xl font-bold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl"
           >
-            Yossef <span className="gradient-text animate-aurora">Alatter</span>
+            {t.name} <span className="gradient-text animate-aurora">{t.nameAccent}</span>
           </motion.h1>
 
           <motion.div
@@ -74,7 +80,7 @@ export default function Hero() {
             transition={{ duration: 0.7, delay: 0.3 }}
             className="mt-4 text-2xl font-semibold text-muted sm:text-3xl"
           >
-            I build <Typewriter />
+            {t.rolePrefix} <Typewriter words={t.typewriter} />
           </motion.div>
 
           <motion.p
@@ -83,9 +89,7 @@ export default function Hero() {
             transition={{ duration: 0.7, delay: 0.4 }}
             className="mt-6 max-w-md leading-relaxed text-muted"
           >
-            Frontend Developer with 4+ years crafting high-performance web
-            applications with Next.js, React, and TypeScript — clean code,
-            responsive design, and delightful UX.
+            {t.description}
           </motion.p>
 
           <motion.div
@@ -99,7 +103,7 @@ export default function Hero() {
               className="glow-ring group relative overflow-hidden rounded-lg bg-gradient-to-r from-accent to-accent-2 px-6 py-3 text-sm font-semibold text-white transition-transform hover:scale-[1.03]"
             >
               <span className="relative z-10 flex items-center gap-2">
-                View My Work
+                {t.viewWork}
                 <ArrowDown
                   size={16}
                   className="transition-transform group-hover:translate-y-0.5"
@@ -110,7 +114,7 @@ export default function Hero() {
               href="#contact"
               className="rounded-lg border border-white/15 px-6 py-3 text-sm font-medium text-foreground transition-colors hover:border-accent/60 hover:bg-white/5"
             >
-              Get In Touch
+              {t.getInTouch}
             </a>
           </motion.div>
 
@@ -121,7 +125,7 @@ export default function Hero() {
             className="mt-10 flex items-center gap-3"
           >
             <span className="text-xs font-medium uppercase tracking-wider text-muted">
-              Find me
+              {t.findMe}
             </span>
             <span className="h-px w-8 bg-white/15" />
             {socials.map(({ icon: Icon, href, label }) => (
@@ -158,7 +162,7 @@ export default function Hero() {
                   developer.ts
                 </span>
               </div>
-              <div className="p-6 font-mono text-[13px] leading-7">
+              <div className="p-6 font-mono text-[13px] leading-7" dir="ltr">
                 <p>
                   <span className="text-fuchsia-400">const</span>{" "}
                   <span className="text-sky-300">developer</span>{" "}
@@ -166,23 +170,23 @@ export default function Hero() {
                   <span className="text-emerald-300">{"{"}</span>
                 </p>
                 <p className="pl-5">
-                  name: <span className="text-amber-300">&quot;Yossef Alatter&quot;</span>,
+                  name: <span className="text-amber-300">&quot;{t.code.name}&quot;</span>,
                 </p>
                 <p className="pl-5">
-                  role: <span className="text-amber-300">&quot;Frontend Developer&quot;</span>,
+                  role: <span className="text-amber-300">&quot;{t.code.role}&quot;</span>,
                 </p>
                 <p className="pl-5">
                   stack: <span className="text-emerald-300">[</span>
                   <span className="text-amber-300">&quot;Next.js&quot;</span>,{" "}
                   <span className="text-amber-300">&quot;React&quot;</span>,{" "}
-                  <span className="text-amber-300">&quot;TS&quot;</span>
+                  <span className="text-amber-300">&quot;.NET&quot;</span>
                   <span className="text-emerald-300">]</span>,
                 </p>
                 <p className="pl-5">
-                  experience: <span className="text-amber-300">&quot;4+ years&quot;</span>,
+                  experience: <span className="text-amber-300">&quot;{t.code.experience}&quot;</span>,
                 </p>
                 <p className="pl-5">
-                  location: <span className="text-amber-300">&quot;Egypt&quot;</span>,
+                  location: <span className="text-amber-300">&quot;{t.code.location}&quot;</span>,
                 </p>
                 <p className="pl-5">
                   remote: <span className="text-orange-300">true</span>,
@@ -207,7 +211,7 @@ export default function Hero() {
               className={`animate-float absolute ${className} rounded-xl border border-white/10 bg-[#0d1017]/90 px-4 py-2 font-mono text-xs text-foreground/90 shadow-xl backdrop-blur`}
               style={{ animationDelay: delay }}
             >
-              <span className="mr-1.5 text-accent-2">▲</span>
+              <span className={`${isAr ? "ml-1.5" : "mr-1.5"} text-accent-2`}>▲</span>
               {label}
             </div>
           ))}

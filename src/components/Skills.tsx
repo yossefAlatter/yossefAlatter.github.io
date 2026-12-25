@@ -3,60 +3,9 @@
 import { motion } from "motion/react";
 import { Braces, Gauge, Layers, Toolbox, Zap } from "lucide-react";
 import Reveal, { StaggerGroup, StaggerItem } from "./Reveal";
+import type { Dictionary } from "@/i18n/dictionaries";
 
-const skillGroups: {
-  icon: typeof Braces;
-  category: string;
-  items: { name: string; level: number }[];
-}[] = [
-  {
-    icon: Layers,
-    category: "Frameworks",
-    items: [
-      { name: "Next.js (App Router · SSR · SSG · ISR)", level: 95 },
-      { name: "React.js", level: 92 },
-      { name: "Redux / Zustand / React Query", level: 88 },
-      { name: "Vue.js", level: 80 },
-    ],
-  },
-  {
-    icon: Braces,
-    category: "Languages",
-    items: [
-      { name: "TypeScript", level: 90 },
-      { name: "JavaScript (ES6+)", level: 92 },
-      { name: "HTML5 & CSS3", level: 94 },
-      { name: "Tailwind CSS / Bootstrap / SASS", level: 92 },
-    ],
-  },
-  {
-    icon: Zap,
-    category: "API & Backend",
-    items: [
-      { name: "RESTful API Integration", level: 90 },
-      { name: "GraphQL", level: 74 },
-      { name: "Node.js / Express.js", level: 82 },
-      { name: "PostgreSQL / MongoDB", level: 78 },
-    ],
-  },
-  {
-    icon: Toolbox,
-    category: "Tools & Delivery",
-    items: [
-      { name: "Git / GitHub / Bitbucket", level: 92 },
-      { name: "Docker & CI/CD (GitHub Actions)", level: 80 },
-      { name: "Testing — Jest / RTL / Cypress", level: 78 },
-      { name: "Optimization & Performance", level: 86 },
-    ],
-  },
-];
-
-const stats = [
-  { value: "4+", label: "Years Experience" },
-  { value: "20+", label: "Projects Shipped" },
-  { value: "3", label: "Industries Served" },
-  { value: "100%", label: "Commitment" },
-];
+const icons = [Layers, Braces, Zap, Toolbox];
 
 function SkillBar({ name, level }: { name: string; level: number }) {
   return (
@@ -78,7 +27,8 @@ function SkillBar({ name, level }: { name: string; level: number }) {
   );
 }
 
-export default function Skills() {
+export default function Skills({ dict }: { dict: Dictionary }) {
+  const t = dict.skills;
   return (
     <section id="skills" className="relative py-24 sm:py-32">
       <div className="mx-auto max-w-6xl px-6">
@@ -87,23 +37,19 @@ export default function Skills() {
           <div>
             <Reveal>
               <p className="mb-3 font-mono text-sm text-accent-soft">
-                &lt;skills /&gt;
+                {t.section}
               </p>
               <h2 className="text-3xl font-bold tracking-tight sm:text-5xl">
-                My Toolbox,{" "}
+                {t.title}{" "}
                 <span className="gradient-text animate-aurora">
-                  sharpened daily
+                  {t.titleAccent}
                 </span>
               </h2>
-              <p className="mt-5 leading-relaxed text-muted">
-                A focused frontend stack honed over 4+ years of building
-                production web applications — from pixel-perfect responsive UI
-                to API integration and performance optimization.
-              </p>
+              <p className="mt-5 leading-relaxed text-muted">{t.description}</p>
             </Reveal>
 
             <StaggerGroup className="mt-10 grid grid-cols-2 gap-4">
-              {stats.map((stat) => (
+              {t.stats.map((stat) => (
                 <StaggerItem key={stat.label}>
                   <div className="group glass rounded-xl p-5 transition-all hover:-translate-y-1">
                     <div className="text-3xl font-bold gradient-text">
@@ -118,40 +64,40 @@ export default function Skills() {
             <Reveal delay={0.1}>
               <div className="glass mt-6 flex items-center gap-3 rounded-xl p-4">
                 <Gauge size={20} className="shrink-0 text-accent-soft" />
-                <p className="text-sm text-muted">
-                  Obsessed with performance, accessibility, and pixel-perfect
-                  cross-browser consistency.
-                </p>
+                <p className="text-sm text-muted">{t.note}</p>
               </div>
             </Reveal>
           </div>
 
           {/* Right: skill groups */}
           <StaggerGroup className="grid gap-5 sm:grid-cols-2">
-            {skillGroups.map((group) => (
-              <StaggerItem
-                key={group.category}
-                className="gradient-border group rounded-2xl"
-              >
-                <div className="glass h-full rounded-2xl p-6">
-                  <div className="mb-5 flex items-center gap-3">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-accent to-accent-2 text-white">
-                      <group.icon size={19} />
-                    </span>
-                    <h3 className="font-semibold">{group.category}</h3>
+            {t.groups.map((group, idx) => {
+              const Icon = icons[idx % icons.length];
+              return (
+                <StaggerItem
+                  key={group.category}
+                  className="gradient-border group rounded-2xl"
+                >
+                  <div className="glass h-full rounded-2xl p-6">
+                    <div className="mb-5 flex items-center gap-3">
+                      <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-accent to-accent-2 text-white">
+                        <Icon size={19} />
+                      </span>
+                      <h3 className="font-semibold">{group.category}</h3>
+                    </div>
+                    <div className="space-y-4">
+                      {group.items.map((item) => (
+                        <SkillBar
+                          key={item.name}
+                          name={item.name}
+                          level={item.level}
+                        />
+                      ))}
+                    </div>
                   </div>
-                  <div className="space-y-4">
-                    {group.items.map((item) => (
-                      <SkillBar
-                        key={item.name}
-                        name={item.name}
-                        level={item.level}
-                      />
-                    ))}
-                  </div>
-                </div>
-              </StaggerItem>
-            ))}
+                </StaggerItem>
+              );
+            })}
           </StaggerGroup>
         </div>
       </div>

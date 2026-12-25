@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Cairo, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+const cairo = Cairo({
+  variable: "--font-cairo",
+  subsets: ["arabic", "latin"],
+  display: "swap",
 });
 
 const geistMono = Geist_Mono({
@@ -13,26 +14,22 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Yossef Alatter — Frontend Developer",
+  title: "يوسف العطار — مطوّر برمجيات متكامل",
   description:
-    "Frontend Developer based in Egypt. I build scalable, high-performance web applications with Next.js, React, and TypeScript.",
-  openGraph: {
-    title: "Yossef Alatter — Frontend Developer",
-    description:
-      "Frontend Developer building scalable web applications with Next.js, React, and TypeScript.",
-    type: "website",
-  },
+    "مطوّر برمجيات متكامل مقيم في مصر. أبني تطبيقات ويب قابلة للتوسع وعالية الأداء باستخدام Next.js وReact وTypeScript و.NET.",
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode;
-}>) {
+}) {
   return (
     <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      lang="ar"
+      dir="rtl"
+      className={`${cairo.variable} ${geistMono.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col">{children}</body>
     </html>

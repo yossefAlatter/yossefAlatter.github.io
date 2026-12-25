@@ -1,19 +1,22 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Languages } from "lucide-react";
+import type { Locale } from "@/i18n/config";
+import type { Dictionary } from "@/i18n/dictionaries";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 
-const navItems = [
-  { label: "About", href: "#about" },
-  { label: "Skills", href: "#skills" },
-  { label: "Experience", href: "#experience" },
-  { label: "Projects", href: "#projects" },
-  { label: "Contact", href: "#contact" },
-];
-
-export default function Navbar() {
+export default function Navbar({
+  locale,
+  dict,
+}: {
+  locale: Locale;
+  dict: Dictionary;
+}) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -21,6 +24,20 @@ export default function Navbar() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  const navItems = [
+    { label: dict.nav.about, href: `/${locale}#about` },
+    { label: dict.nav.skills, href: `/${locale}#skills` },
+    { label: dict.nav.experience, href: `/${locale}#experience` },
+    { label: dict.nav.projects, href: `/${locale}#projects` },
+    { label: dict.nav.contact, href: `/${locale}#contact` },
+  ];
+
+  const otherLocale = locale === "ar" ? "en" : "ar";
+  // switch locale while preserving the rest of the path
+  const switchedPath = pathname
+    ? pathname.replace(/^\/(ar|en)(?=\/|$)/, `/${otherLocale}`)
+    : `/${otherLocale}`;
 
   return (
     <header
@@ -31,7 +48,7 @@ export default function Navbar() {
       }`}
     >
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-        <a href="#about" className="group flex items-center gap-2">
+        <a href={`/${locale}#about`} className="group flex items-center gap-2">
           <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-accent to-accent-2 font-mono text-sm font-bold text-white">
             y
           </span>
@@ -50,21 +67,40 @@ export default function Navbar() {
               {item.label}
             </a>
           ))}
+          <Link
+            href={switchedPath}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-xs font-medium text-foreground/90 transition-colors hover:border-accent/50 hover:text-foreground"
+            aria-label={dict.common.switchTo}
+            title={dict.common.switchTo}
+          >
+            <Languages size={14} className="text-accent-soft" />
+            {dict.common.languageShort}
+          </Link>
           <a
-            href="#contact"
+            href={`/${locale}#contact`}
             className="glow-ring rounded-lg bg-gradient-to-r from-accent to-accent-2 px-4 py-2 text-sm font-medium text-white transition-transform hover:scale-105"
           >
-            Hire Me
+            {dict.nav.hireMe}
           </a>
         </div>
 
-        <button
-          className="rounded-lg border border-white/10 p-2 text-foreground md:hidden"
-          onClick={() => setOpen((v) => !v)}
-          aria-label="Toggle menu"
-        >
-          {open ? <X size={20} /> : <Menu size={20} />}
-        </button>
+        <div className="flex items-center gap-2 md:hidden">
+          <Link
+            href={switchedPath}
+            className="rounded-lg border border-white/10 p-2 text-foreground/90"
+            aria-label={dict.common.switchTo}
+            title={dict.common.switchTo}
+          >
+            <Languages size={18} />
+          </Link>
+          <button
+            className="rounded-lg border border-white/10 p-2 text-foreground"
+            onClick={() => setOpen((v) => !v)}
+            aria-label={dict.nav.menu}
+          >
+            {open ? <X size={20} /> : <Menu size={20} />}
+          </button>
+        </div>
       </nav>
 
       {open && (
@@ -81,11 +117,11 @@ export default function Navbar() {
               </a>
             ))}
             <a
-              href="#contact"
+              href={`/${locale}#contact`}
               onClick={() => setOpen(false)}
               className="rounded-lg bg-gradient-to-r from-accent to-accent-2 px-4 py-2 text-center text-sm font-medium text-white"
             >
-              Hire Me
+              {dict.nav.hireMe}
             </a>
           </div>
         </div>
